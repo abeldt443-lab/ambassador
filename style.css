@@ -1,0 +1,390 @@
+/*
+Theme Name: Ambassador Theme
+Theme URI: https://example.com/ambassador-theme
+Author: Copilot (generated)
+Description: Modern slick theme for Ambassador Shopping Mall. Works with Ambassador Mall plugin.
+Version: 1.5.3
+License: GNU General Public License v2 or later
+Text Domain: ambassador-theme
+*/
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin: 0;
+    color: #222;
+    background: #f7f8fb;
+}
+
+/* HEADER: background color */
+.site-header {
+    background: #64143A;
+    color: #fff;
+    padding: 18px 16px;
+}
+
+/* Centered header content: logo centered, nav below */
+.header-inner {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap:12px;
+}
+
+.branding {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:center;
+}
+
+/* Logo wrapper for centering */
+.logo-wrap {
+    text-align: center;
+}
+
+/* Custom logo output */
+.custom-logo {
+    max-height:160px;
+    width:auto;
+    display:block;
+}
+.custom-logo img,
+.custom-logo {
+    height: 160px;
+    width: auto;
+    display:block;
+    max-width: 100%;
+}
+
+/* site-title fallback */
+.site-title {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 0.4px;
+    color: #fff;
+    text-align: center;
+}
+.site-subtitle {
+    color: #f0d9e2;
+    margin-top: 4px;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Primary nav (header) — centered under the logo */
+.primary-nav {
+    display:flex;
+    align-items:center;
+}
+.primary-menu {
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+}
+.primary-menu li a {
+    color:#fff;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    background:transparent;
+}
+.primary-menu li a:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* Floor tabs / menu styling */
+.floor-tabs {
+    margin-bottom:18px;
+}
+.floor-tabs .floor-tabs-list {
+    display:flex;
+    gap:12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+.floor-tabs .floor-tabs-list li {
+    display: inline-flex;
+}
+.floor-tabs .floor-tabs-list li a {
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:8px;
+    background:#fff;
+    color:#0f1724;
+    text-decoration:none;
+    box-shadow:0 4px 14px rgba(16,24,40,0.06);
+    transition:transform .12s, box-shadow .12s;
+}
+.floor-tabs .floor-tabs-list li a:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 24px rgba(16,24,40,0.12);
+}
+
+/* Allow wrapping on smaller screens so menu doesn't overflow */
+@media (max-width: 800px) {
+    .floor-tabs .floor-tabs-list {
+        flex-wrap: wrap;
+    }
+}
+
+/* Floor icon inside menu items */
+.floor-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 8px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* ---------- Shop layout: logo on left, content on right always ---------- */
+
+/* Grid of shop cards */
+.shop-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+}
+
+/*
+  Cards are always horizontal rows (logo left, content right).
+  On small viewports we reduce logo size and spacing so the layout fits
+  but remains left-aligned instead of stacking vertically.
+*/
+.shop-card,
+.ambassador-shop {
+    display: flex;
+    flex-direction: row;      /* horizontal layout (logo left) */
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    position: relative;
+    flex-wrap: nowrap;        /* keep in one horizontal line */
+}
+
+/* Logo column (left). Fixed-ish width but allowed to shrink on narrow screens */
+.shop-card .shop-logo,
+.ambassador-shop .ambassador-shop-logo,
+.shop-logo,
+.ambassador-shop-logo {
+    flex: 0 0 88px;           /* preferred width on desktop */
+    width: 88px;
+    height: 88px;
+    display: block;
+    border-radius: 6px;
+    background: #fff;
+    padding: 6px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+/* Image fits the logo box */
+.shop-card .shop-logo img,
+.ambassador-shop .ambassador-shop-logo img,
+.shop-logo img,
+.ambassador-shop-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Content column expands and will not be covered by the logo */
+.shop-card .shop-content,
+.ambassador-shop .shop-content {
+    flex: 1 1 auto;
+    min-width: 0;             /* important to allow flex children to shrink */
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Ensure text wraps and doesn't overflow the content box */
+.shop-card .shop-content p,
+.ambassador-shop .shop-content p,
+.shop-card .shop-content .shop-desc,
+.ambassador-shop .shop-content .ambassador-shop-desc {
+    margin: 0 0 8px 0;
+    word-wrap: break-word;
+}
+
+/* Heading / description styles */
+.shop-name,
+.ambassador-shop-name {
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+}
+
+.shop-desc,
+.ambassador-shop-desc {
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.shop-phone a {
+    color: #0b69ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Mobile / narrow screens: keep horizontal layout but reduce logo size and spacing */
+@media (max-width: 520px) {
+    .shop-card,
+    .ambassador-shop {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .shop-card .shop-logo,
+    .ambassador-shop .ambassador-shop-logo,
+    .shop-logo,
+    .ambassador-shop-logo {
+        flex: 0 0 64px;       /* smaller logo on narrow screens */
+        width: 64px;
+        height: 64px;
+        padding: 4px;
+    }
+
+    .shop-card .shop-content,
+    .ambassador-shop .shop-content {
+        /* ensure content takes remaining space and wraps */
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    /* Reduce font sizes slightly on very small screens */
+    .shop-name,
+    .ambassador-shop-name {
+        font-size: 1rem;
+    }
+    .shop-desc,
+    .ambassador-shop-desc {
+        font-size: 0.92rem;
+    }
+}
+
+/* If the viewport is extremely narrow and content is too long, allow wrapping within content but keep logo left */
+@media (max-width: 360px) {
+    .shop-card .shop-logo,
+    .ambassador-shop .ambassador-shop-logo {
+        flex: 0 0 56px;
+        width: 56px;
+        height: 56px;
+        padding: 3px;
+    }
+
+    .shop-card,
+    .ambassador-shop {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .shop-desc,
+    .ambassador-shop-desc {
+        font-size: 0.9rem;
+    }
+}
+
+/* ---------- end shop layout ---------- */
+
+/* Small helper for shop logos used elsewhere */
+.shop-logo-small {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* Ensure main content grows to push footer down */
+.site-main {
+    flex: 1 0 auto;
+}
+
+/* Some legacy shop card fallback (kept for safety) */
+.shop-card-legacy {
+    background:#fff;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+
+/* FOOTER separator (a thin bar above the footer) */
+.footer-separator {
+    width: 100%;
+    height: 8px;
+    display: block;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* FOOTER: background image + overlay + consistent height */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 8px 16px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+/* overlay to darken background image and keep text readable */
+.site-footer .site-footer-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    pointer-events: none;
+}
+
+/* Footer content sits above the overlay */
+.site-footer .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Footer text */
+.site-footer p {
+    margin: 0;
+    color: #fff;
+}
+
+/* If no background image, use subtle default color and darker text */
+.site-footer[style=""] {
+    background: transparent;
+}
+.site-footer:not([style]) .site-footer-overlay { background: rgba(255,255,255,0); }
+.site-footer:not([style]) p { color: #666; }
+
+/* Small screens: slightly smaller footer */
+@media (max-width: 480px) {
+    .site-footer { padding: 6px 12px; min-height: 44px; font-size: 0.9rem; }
+    .footer-separator { height: 6px; }
+}
